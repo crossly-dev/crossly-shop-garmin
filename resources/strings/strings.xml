@@ -78,8 +78,10 @@
     <string id="OffersEmpty">No offers</string>
     <string id="OffersEmptySub">waiting on you</string>
     <string id="OfferUntitled">Offer</string>
-    <string id="OfferAwaitingYou">Waiting for your answer</string>
-    <string id="OfferToPay">Accepted, waiting for payment</string>
+    <!-- Short forms of "Waiting for your answer" and "Accepted, waiting for payment": a row is cut at about 20
+         characters on a touch watch. -->
+    <string id="OfferAwaitingYou">To answer</string>
+    <string id="OfferToPay">Accepted, to pay</string>
     <string id="OfferAnswerBy">Answer by $1$</string>
     <string id="OfferPayBy">Pay by $1$</string>
     <string id="OffersWhere">Answer and pay</string>

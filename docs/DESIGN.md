@@ -105,7 +105,8 @@ currencies, three for KWD, BHD and the like, two otherwise. Amounts are never ro
   second line holds about 22 characters on the smallest round watch and never scrolls. So rows are short, and
   shorter than the wording of the phone and Wear OS apps: "On its way, tomorrow" (no "arrives"),
   "$52.00, Pay by Dec 31" (the time only when the deadline is today), "Showing 3 of 4" / "More on your phone",
-  "No orders" / "on the way", "Can't read this" / the permission's name. Titles (up to 64 characters) are cut
+  "No orders" / "on the way", "Can't read this" / the permission's name, and an offer's status is "To answer" or
+  "Accepted, to pay". Titles (up to 64 characters) are cut
   by the menu. The full facts are always one tap further, where each value is a row's first line.
 - **The glance** has two lines of about 14 characters. The headline is split at its colon: what happened on the
   first line ("Out for delivery"), the item on the second, cut with "...". The four counts show on the second line
