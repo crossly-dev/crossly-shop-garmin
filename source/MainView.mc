@@ -70,7 +70,7 @@ class MainView extends WatchUi.View {
         if (since != null) {
             dc.setColor(Ui.MUTED, Graphics.COLOR_TRANSPARENT);
             dc.drawText(centerX, headerY + dc.getFontHeight(headerFont), Graphics.FONT_XTINY, since, Graphics.TEXT_JUSTIFY_CENTER);
-            top = round ? 28 : 26;
+            top = round ? 29 : 30;
         }
         var band = countsTop - 1 - top;
 
