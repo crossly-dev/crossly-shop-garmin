@@ -103,7 +103,7 @@
     <string id="ListMoreSub">More on your phone</string>
     <string id="ListOnPhone">On your phone</string>
     <string id="ListOnPhoneSub">Open Crossly Shop</string>
-    <string id="SectionUnreadable">Token can't read this</string>
+    <string id="SectionUnreadable">Can't read this</string>
     <string id="StaleRow">Not updated</string>
     <string id="StaleRowSub">since $1$</string>
     <string id="MissingScope">Missing: $1$</string>

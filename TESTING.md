@@ -10,9 +10,10 @@ Five ways to test, from the fastest to the most real. The first three need no wa
 | 4. Sideload | The app on a real watch | A watch, a USB cable |
 | 5. Store beta | The real install and settings flow, privately | A Garmin developer account |
 
-> **What has been tested so far:** 1, 2 and 3. In CI the simulator has drawn the glance, Today, the sections,
-> Orders, an order, Offers, an offer, Price drops, a price drop (demo data: the contract's "busy account" example)
-> and Not connected, checked by screenshot. Nothing has run on a real watch. **No request has ever succeeded:**
+> **What has been tested so far:** 1, 2 and 3. In CI the simulator has drawn, on four watches, the glance, Today,
+> the sections, Orders, an order, Offers, an offer, Price drops and a price drop (demo data: the contract's "busy
+> account" example), Today after a failed refresh ("Not updated"), the screens of a token with one permission
+> (`--`, and a list it may not read), an empty account, and Not connected. All were checked by screenshot. Nothing has run on a real watch. **No request has ever succeeded:**
 > the route the app reads, `GET /v1/buyer/glance`, is not live on crossly.net yet, so the app has only ever been fed
 > the contract's example answers. The background refresh has only been compiled. The list at the end says what to
 > check by hand.
@@ -97,9 +98,12 @@ limit (see `docs/DESIGN.md`).
 
 ### Demo build (no account needed)
 
-`monkey.demo.jungle` compiles the contract's "busy account" example in place of the network (`demo/`). Its dates
-are moved so that the example's "today" is the day the demo runs; nothing else is changed. Use it to look at the
-screens and to take store screenshots. Never ship it.
+`monkey.demo.jungle` compiles the contract's example answers in place of the network (`demo/`). The first load is
+the "busy account" example. Each refresh by hand (swipe down or the Up button on Today, or the Refresh row) moves
+on: a load that fails as if the phone were out of reach (the busy answer stays, marked "Not updated"), the "orders
+only" example (a token with one permission), the "empty account" example, and round again. The examples' dates are
+moved so that their "today" is the day the demo runs; nothing else is changed. Use it to look at the screens and to
+take store screenshots. Never ship it.
 
 ```bash
 monkeyc -f monkey.demo.jungle -d venu3 -o bin/crossly-shop-demo-venu3.prg -y developer_key.der -w -l 2
@@ -144,7 +148,9 @@ Job **Compile, unit tests, package** (`scripts/ci.sh`):
 
 Job **Run in the simulator, screenshots** (`scripts/screens.sh`): starts the demo build and the normal build
 (no token) in the simulator on four watches, clicks from the glance into the app, through the sections and into
-each list and one detail of each, saves a screenshot after each step, and fails if the app crashed. The screenshots
+each list and one detail of each, then refreshes three times to walk the demo through a failed load, a token with
+one permission and an empty account. It saves a screenshot after each of the 30 steps and fails if the app crashed.
+Buttons are clicked on button watches; touch-only watches are driven by taps and swipes. The screenshots
 are an artifact of every run: open them to review a layout change.
 
 ```bash

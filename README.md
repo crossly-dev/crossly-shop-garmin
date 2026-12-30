@@ -34,7 +34,7 @@ read, and it shows less than the phone, never more: no address, no name, no trac
 
 | Screen | What it shows |
 | --- | --- |
-| Glance | The one line that matters most ("Out for delivery: ...") and the four counts, in the watch's glance list, without opening the app |
+| Glance | The one line that matters most, on two short lines ("Out for delivery" / the item), in the watch's glance list, without opening the app. When that line names no item, the second line is the counts, as many as fit |
 | Today | The same line, then orders on the way, offers waiting on you, price drops and unread messages as counts |
 | Sections | The four counts with their full names. Pick one to open its list |
 | Orders | The next orders, most pressing first: the item, where it is and the day it should arrive |
@@ -61,6 +61,9 @@ Controls:
 - **Sections**: pick Orders, Offers or Price drops to open its list. The last row is **Refresh**.
 - **A list**: pick an entry to see its details.
 - **Back** goes back one screen.
+
+A list row on a watch holds about twenty characters, so rows are short: "On its way, tomorrow",
+"$52.00, Pay by Dec 31". The entry's own screen has every fact in full.
 
 The glance is refreshed in the background about every 15 minutes (the api says how long to wait) while the watch is
 connected to your phone, and every time you open the app.
@@ -141,7 +144,7 @@ is missing. A token with none of the four is refused by the api ("This token isn
 | **Crossly couldn't load this right now** | Crossly answered with an error. Until the watch route is live on crossly.net this is what every connected watch shows. |
 | A count shows `--` | The token lacks that permission: `buyer:orders:read` for orders, `buyer:offers:read` for offers, `buyer:wishlist:read` for price drops, `buyer:profile:read` for unread messages. |
 | **This token isn't allowed to read that** | The token has none of the four permissions, or not the one for that list. Create a token with all four. |
-| **Not updated since 2:05 PM** | The last refresh failed. The numbers on screen are from that time. Pick **Refresh**, or swipe down on Today. |
+| **Not updated**, since 2:05 PM | The last refresh failed. The numbers on screen are from that time. In the sections, pick the **Not updated** row to read why. Pick **Refresh**, or swipe down on Today, to try again. |
 | **Too many requests** | Wait a minute. The watch waits as long as Crossly asked before it tries again. |
 | **That is too much data for this watch** | Even the counts alone did not fit. Please open an issue with your watch model. |
 | **The API address in the settings must start with https** | Reset the API address setting to `https://crossly.net/api`. |

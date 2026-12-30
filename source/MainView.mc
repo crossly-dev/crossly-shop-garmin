@@ -63,18 +63,19 @@ class MainView extends WatchUi.View {
         var headerY = height * (round ? 11 : 6) / 100;
         var headerFont = Ui.fit(dc, header, small, width * (round ? 62 : 90) / 100);
         dc.drawText(centerX, headerY, headerFont, header, Graphics.TEXT_JUSTIFY_CENTER);
+        // The headline's band: from under the header to just above the counts. A rectangular screen keeps its width
+        // at the top and bottom, so everything spreads out more there.
+        var countsTop = round ? 61 : 66;
         var top = round ? 24 : 18;
-        var band = round ? 34 : 42;
         if (since != null) {
             dc.setColor(Ui.MUTED, Graphics.COLOR_TRANSPARENT);
             dc.drawText(centerX, headerY + dc.getFontHeight(headerFont), Graphics.FONT_XTINY, since, Graphics.TEXT_JUSTIFY_CENTER);
-            top += 8;
-            band -= 8;
+            top = round ? 28 : 26;
         }
+        var band = countsTop - 1 - top;
 
         var headline = summary.get(Key.HEADLINE);
         var line = (headline instanceof String && headline.length() > 0) ? headline : Ui.text(Rez.Strings.NothingNew);
-        // A rectangular screen keeps its width at the top, so the headline gets a taller band there.
         _headline.draw(dc, line, top, band, [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>);
 
         // The four counts, two to a line. The full names are one step down, in the list.
@@ -86,7 +87,7 @@ class MainView extends WatchUi.View {
             font = Graphics.FONT_XTINY;
         }
         var lineHeight = dc.getFontHeight(font);
-        var y = height * 61 / 100;
+        var y = height * countsTop / 100;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX, y, font, first, Graphics.TEXT_JUSTIFY_CENTER);
         dc.drawText(centerX, y + lineHeight, font, second, Graphics.TEXT_JUSTIFY_CENTER);

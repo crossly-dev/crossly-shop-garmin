@@ -100,8 +100,19 @@ currencies, three for KWD, BHD and the like, two otherwise. Amounts are never ro
 - **Dates.** Connect IQ has no locale-aware date formatter worth the memory, so days are worded in English:
   "today", "tomorrow", "yesterday", else "Jan 2". An arrival day is a calendar day with no zone and is compared
   with the watch's own date. Instants are shown in the watch's zone and clock style (12 or 24 hour).
-- **Text width.** A menu row's second line does not scroll. "$52.00, Pay by Dec 31, 3:15 AM" fits the watches
-  checked; the full facts are always one tap further, where each value is a row's large, scrolling line.
+- **Text width in lists.** The lists are system menus. A row's first line holds about 20 characters and scrolls
+  only while focused on a button watch; on a touch watch nothing scrolls and a long line is cut at both ends. The
+  second line holds about 22 characters on the smallest round watch and never scrolls. So rows are short, and
+  shorter than the wording of the phone and Wear OS apps: "On its way, tomorrow" (no "arrives"),
+  "$52.00, Pay by Dec 31" (the time only when the deadline is today), "Showing 3 of 4" / "More on your phone",
+  "No orders" / "on the way", "Can't read this" / the permission's name. Titles (up to 64 characters) are cut
+  by the menu. The full facts are always one tap further, where each value is a row's first line.
+- **The glance** has two lines of about 14 characters. The headline is split at its colon: what happened on the
+  first line ("Out for delivery"), the item on the second, cut with "...". The four counts show on the second line
+  only when the headline names no item ("Nothing new", "2 unread messages"), and then as many as fit, orders
+  first.
+- **A stale answer on Today.** "Not updated since Dec 30, 2:05 PM" is wider than a round screen is near its top,
+  so it is two lines: "Not updated" and "since 2:05 PM".
 - **The headline on Today** is up to 80 characters. It is wrapped in the middle band of the screen and steps down
   through four font sizes; on the smallest round screen the longest headlines end in the system's own truncation.
 - **No time zone name.** Not needed here: the answer has no "today" sum.
