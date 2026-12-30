@@ -138,6 +138,12 @@ module Ui {
         return Lang.format(text(offer.toPay ? Rez.Strings.OfferPayBy : Rez.Strings.OfferAnswerBy), [when]);
     }
 
+    //! The second line of the "Not updated" row: "since 2:05 PM". Null when the time of the last load is unknown.
+    function staleSince(loadedAt as Number) as String or Null {
+        var when = whenText(loadedAt);
+        return when == null ? null : Lang.format(text(Rez.Strings.StaleRowSub), [when]);
+    }
+
     //! The first font of the list in which the text is at most maxWidth wide (the last one when none fits).
     function fit(dc as Dc, value as String, fonts as Array<FontDefinition>, maxWidth as Number) as FontDefinition {
         for (var i = 0; i < fonts.size(); i++) {
@@ -158,6 +164,7 @@ module Ui {
 class Paragraph {
     private var _area as WatchUi.TextArea or Null = null;
     private var _body as String = "";
+    private var _top as Number = -1;
 
     function initialize() {
     }
@@ -167,7 +174,7 @@ class Paragraph {
         var width = dc.getWidth();
         var height = dc.getHeight();
         var area = _area;
-        if (area == null || !_body.equals(body)) {
+        if (area == null || !_body.equals(body) || _top != top) {
             // A round screen is narrow at the top and bottom: the paragraph gets the middle band.
             area = new WatchUi.TextArea({
                 :text => body,
@@ -181,6 +188,7 @@ class Paragraph {
             });
             _area = area;
             _body = body;
+            _top = top;
         }
         area.draw(dc);
     }

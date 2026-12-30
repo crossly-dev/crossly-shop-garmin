@@ -99,6 +99,10 @@ class Model {
     }
 
     function refreshIfStale() as Void {
+        if (Demo.enabled() && summary != null) {
+            // A demo build moves to its next answer only when asked to refresh by hand.
+            return;
+        }
         if (state != State.LOADING && (_freshAt == 0 || Time.now().value() - _freshAt > State.STALE_AFTER_SECONDS)) {
             refresh();
         }
@@ -109,7 +113,8 @@ class Model {
             return;
         }
         if (Demo.enabled()) {
-            onLoaded(200, DemoBody.body());
+            var code = DemoBody.advance();
+            onLoaded(code, DemoBody.body());
             return;
         }
         if (Time.now().value() < _retryAt) {

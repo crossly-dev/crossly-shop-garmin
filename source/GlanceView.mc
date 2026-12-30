@@ -50,6 +50,9 @@ class ShopGlanceView extends WatchUi.GlanceView {
         var token = Prefs.token();
         if (!Demo.enabled() && (token.length() == 0 || Cache.isRejected(token))) {
             line = WatchUi.loadResource(Rez.Strings.GlanceNotConnected) as String;
+            if (dc.getTextWidthInPixels(line, font) > width) {
+                lineFont = Graphics.FONT_XTINY;
+            }
         } else {
             var summary = Demo.enabled() ? Demo.summary() : Cache.summary(token);
             if (summary != null) {
@@ -66,6 +69,9 @@ class ShopGlanceView extends WatchUi.GlanceView {
                 }
                 if (subject.length() > 0) {
                     line = subject;
+                    if (dc.getTextWidthInPixels(line, font) > width) {
+                        lineFont = Graphics.FONT_XTINY;
+                    }
                 } else {
                     // As many of the four counts as the line holds, the most pressing first.
                     var parts = [

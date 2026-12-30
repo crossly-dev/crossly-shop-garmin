@@ -213,7 +213,7 @@ const demoSummary = {
   u: busy.unreadMessages,
 };
 write('demo/DemoFixture.mc', [
-  generatedNote + '// Demo build only: the busy example, for the screens and the glance.',
+  generatedNote + '// Demo build only: the example answers the demo shows, and the summary of the busy one for the glance.',
   'import Toybox.Lang;',
   '',
   '(:demo, :glance)',
@@ -226,10 +226,7 @@ write('demo/DemoFixture.mc', [
   '',
   '(:demo)',
   'module DemoFixture {',
-  '',
-  '    function busy() as Dictionary {',
-  `        return ${monkey(busy, 8)};`,
-  '    }',
+  ...['busy', 'ordersOnly', 'empty'].map((name) => `\n    function ${name}() as Dictionary {\n        return ${monkey(fixtures[name], 8)};\n    }`),
   '}',
   '',
 ].join('\n'));

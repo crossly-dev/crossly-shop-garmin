@@ -49,20 +49,33 @@ class MainView extends WatchUi.View {
 
         // The top line doubles as the status line: a failed or running refresh never hides what is already shown.
         var header = Ui.text(Rez.Strings.AppName);
+        var since = null;
         if (_model.state == State.LOADING) {
             header = Ui.text(Rez.Strings.Updating);
         } else if (_model.state == State.FAILED) {
-            header = Ui.staleText(_model.loadedAt);
+            // "Not updated" / "since 2:05 PM": the screen is narrow up here, so it takes two short lines.
+            header = Ui.text(Rez.Strings.StaleRow);
+            since = Ui.staleSince(_model.loadedAt);
         }
         var small = [Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>;
         dc.setColor(Ui.ACCENT, Graphics.COLOR_TRANSPARENT);
         var round = Ui.isRound();
-        dc.drawText(centerX, height * (round ? 11 : 6) / 100, Ui.fit(dc, header, small, width * (round ? 62 : 90) / 100), header, Graphics.TEXT_JUSTIFY_CENTER);
+        var headerY = height * (round ? 11 : 6) / 100;
+        var headerFont = Ui.fit(dc, header, small, width * (round ? 62 : 90) / 100);
+        dc.drawText(centerX, headerY, headerFont, header, Graphics.TEXT_JUSTIFY_CENTER);
+        var top = round ? 24 : 18;
+        var band = round ? 34 : 42;
+        if (since != null) {
+            dc.setColor(Ui.MUTED, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(centerX, headerY + dc.getFontHeight(headerFont), Graphics.FONT_XTINY, since, Graphics.TEXT_JUSTIFY_CENTER);
+            top += 8;
+            band -= 8;
+        }
 
         var headline = summary.get(Key.HEADLINE);
         var line = (headline instanceof String && headline.length() > 0) ? headline : Ui.text(Rez.Strings.NothingNew);
         // A rectangular screen keeps its width at the top, so the headline gets a taller band there.
-        _headline.draw(dc, line, round ? 24 : 18, round ? 34 : 42, [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>);
+        _headline.draw(dc, line, top, band, [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>);
 
         // The four counts, two to a line. The full names are one step down, in the list.
         var first = Lang.format(Ui.text(Rez.Strings.TodayCountsOne), [countText(summary, Key.ORDERS), countText(summary, Key.OFFERS)]);

@@ -51,16 +51,25 @@ module Screens {
         menu.addItem(new WatchUi.MenuItem(label, sub, id, null));
     }
 
-    //! "Showing 3 of 4. See the rest in Crossly Shop on your phone.", when the api listed fewer than it counted.
+    //! "Showing 3 of 4" / "More on your phone", when the api listed fewer than it counted.
     function addMore(menu as WatchUi.Menu2, shown as Number, count as Number) as Void {
         if (shown > 0 && count > shown) {
-            addRow(menu, Lang.format(Ui.text(Rez.Strings.ListMore), [shown, count]), null, :none);
+            addRow(menu, Lang.format(Ui.text(Rez.Strings.ListMore), [shown, count]), Ui.text(Rez.Strings.ListMoreSub), :none);
         }
     }
 
-    //! A section the token may not read (null in the answer).
+    //! A section the token may not read (null in the answer): the row names the permission it lacks.
     function addUnreadable(menu as WatchUi.Menu2, scope as String) as Void {
-        addRow(menu, Ui.text(Rez.Strings.SectionUnreadable), Lang.format(Ui.text(Rez.Strings.MissingScope), [scope]), :none);
+        addRow(menu, Ui.text(Rez.Strings.SectionUnreadable), scope, :none);
+    }
+
+    //! An empty list, or one the api counted but did not list (asked with fewer rows after a "too large" answer).
+    function addEmpty(menu as WatchUi.Menu2, count as Number, empty as ResourceId, emptySub as ResourceId) as Void {
+        if (count > 0) {
+            addRow(menu, Ui.text(Rez.Strings.ListOnPhone), Ui.text(Rez.Strings.ListOnPhoneSub), :none);
+        } else {
+            addRow(menu, Ui.text(empty), Ui.text(emptySub), :none);
+        }
     }
 
     function sectionsMenu(model as Model) as WatchUi.Menu2 {
@@ -77,8 +86,8 @@ module Screens {
         var unread = summary == null ? null : summary.get(Key.UNREAD);
         addRow(menu, Fmt.count(unread instanceof Number ? unread : null, unknown), Ui.text(Rez.Strings.UnreadLabel), :none);
         if (model.state == State.FAILED) {
-            // The last answer stays, with how old it is and why the refresh failed.
-            addRow(menu, Ui.staleText(model.loadedAt), failureBody(model), :none);
+            // The last answer stays, with how old it is. Picking the row says why the refresh failed.
+            addRow(menu, Ui.text(Rez.Strings.StaleRow), Ui.staleSince(model.loadedAt), :why);
         }
         addRow(menu, Ui.text(Rez.Strings.Refresh), null, :refresh);
         return menu;
@@ -102,7 +111,7 @@ module Screens {
         if (!glance.ordersReadable) {
             addUnreadable(menu, "buyer:orders:read");
         } else if (orders.size() == 0) {
-            addRow(menu, Ui.text(glance.ordersCount > 0 ? Rez.Strings.ListOnPhone : Rez.Strings.OrdersEmpty), null, :none);
+            addEmpty(menu, glance.ordersCount, Rez.Strings.OrdersEmpty, Rez.Strings.OrdersEmptySub);
         }
         addMore(menu, orders.size(), glance.ordersCount);
         WatchUi.pushView(menu, new OrdersDelegate(model), WatchUi.SLIDE_LEFT);
@@ -154,10 +163,11 @@ module Screens {
         if (!glance.offersReadable) {
             addUnreadable(menu, "buyer:offers:read");
         } else if (offers.size() == 0) {
-            addRow(menu, Ui.text(glance.offersCount > 0 ? Rez.Strings.ListOnPhone : Rez.Strings.OffersEmpty), null, :none);
+            addEmpty(menu, glance.offersCount, Rez.Strings.OffersEmpty, Rez.Strings.OffersEmptySub);
         } else {
             addMore(menu, offers.size(), glance.offersCount);
-            addRow(menu, Ui.text(Rez.Strings.OffersWhere), null, :none);
+            // Read only: an offer is answered and paid in Crossly Shop on the phone.
+            addRow(menu, Ui.text(Rez.Strings.OffersWhere), Ui.text(Rez.Strings.OffersWhereSub), :none);
         }
         WatchUi.pushView(menu, new OffersDelegate(model), WatchUi.SLIDE_LEFT);
     }
@@ -172,7 +182,7 @@ module Screens {
         if (offer.itemCount > 1) {
             addFact(menu, offer.itemCount.toString(), Rez.Strings.DetailItems);
         }
-        addFact(menu, Ui.text(Rez.Strings.OffersWhere), Rez.Strings.DetailNext);
+        addFact(menu, Ui.text(Rez.Strings.OffersWhereValue), Rez.Strings.DetailNext);
         WatchUi.pushView(menu, new FactsDelegate(), WatchUi.SLIDE_LEFT);
     }
 
@@ -212,7 +222,7 @@ module Screens {
         if (!glance.dropsReadable) {
             addUnreadable(menu, "buyer:wishlist:read");
         } else if (drops.size() == 0) {
-            addRow(menu, Ui.text(glance.dropsCount > 0 ? Rez.Strings.ListOnPhone : Rez.Strings.DropsEmpty), null, :none);
+            addEmpty(menu, glance.dropsCount, Rez.Strings.DropsEmpty, Rez.Strings.DropsEmptySub);
         }
         addMore(menu, drops.size(), glance.dropsCount);
         WatchUi.pushView(menu, new DropsDelegate(model), WatchUi.SLIDE_LEFT);
@@ -247,6 +257,8 @@ class SectionsDelegate extends WatchUi.Menu2InputDelegate {
                 Screens.openDrops(_model);
             } else if (id == :refresh) {
                 Screens.reload(_model);
+            } else if (id == :why) {
+                WatchUi.pushView(new NoteView(Ui.text(Rez.Strings.AppName), Ui.staleText(_model.loadedAt) + ". " + Screens.failureBody(_model)), new WatchUi.BehaviorDelegate(), WatchUi.SLIDE_LEFT);
             }
         }
     }
@@ -311,6 +323,24 @@ class FactsDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
+    }
+}
+
+//! A title and a paragraph to read; Back leaves it. Used for why the last refresh failed.
+class NoteView extends WatchUi.View {
+    private var _title as String;
+    private var _body as String;
+    private var _panel as MessagePanel;
+
+    function initialize(title as String, body as String) {
+        View.initialize();
+        _title = title;
+        _body = body;
+        _panel = new MessagePanel();
+    }
+
+    function onUpdate(dc as Dc) as Void {
+        _panel.draw(dc, _title, _body);
     }
 }
 

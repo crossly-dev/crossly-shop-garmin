@@ -49,11 +49,14 @@ MENU_BAR=${MENU_BAR:-26}
 click() {
   local device=$1 name=$2 window point x y
   window=$(xdotool search --name "CIQ Simulator" 2>/dev/null | head -1)
-  if [[ "$name" == swipe ]]; then
-    # A swipe up on the display: press low, drag up in small steps, release.
+  if [[ "$name" == swipe || "$name" == swipedown ]]; then
+    # A swipe on the display: press, drag in small steps, release. "swipe" goes up, "swipedown" goes down.
     local from to fx fy tx ty step
     from=$(python3 scripts/sim_points.py "$device" | awk '$1 == "swipefrom" { print $2, $3; exit }')
     to=$(python3 scripts/sim_points.py "$device" | awk '$1 == "swipeto" { print $2, $3; exit }')
+    if [[ "$name" == swipedown ]]; then
+      step=$from; from=$to; to=$step
+    fi
     [[ -n "$from" && -n "$to" ]] || return 1
     read -r fx fy <<< "$from"
     read -r tx ty <<< "$to"
@@ -85,7 +88,7 @@ run() {
   simulator > /dev/null 2>&1 &
   local simulator_pid=$!
   sleep 8
-  timeout 420 monkeydo "$prg" "$device" > "$log" 2>&1 &
+  timeout 600 monkeydo "$prg" "$device" > "$log" 2>&1 &
   local run_pid=$!
   sleep 12
   local step=1 previous="$OUT/$device-$variant-1.png" current used
@@ -119,18 +122,29 @@ run() {
 # The simulator starts an app with a glance in the glance list. Down gives the glance the focus on a button watch,
 # then Select (or a tap on the glance) opens the app.
 FOCUS=nextPage,down
-OPEN=onSelect,enter,glance,screen
-SELECT=onSelect,enter,screen
+OPEN=onSelect,glance,screen
+SELECT=onSelect,screen
 BACK=onBack,esc,back
 # Down a row: the Down button on a button watch, a swipe up on a touch-only watch.
-DOWN=onNextPage,nextPage,down,swipe
+DOWN=nextPage,down,swipe
+# Refresh on Today: the Up button on a button watch, a swipe down on a touch-only watch. In the demo build each
+# refresh moves to the next example answer (see demo/DemoOn.mc).
+REFRESH=previousPage,up,swipedown
 
 for device in $DEVICES; do
   echo "::group::Click points on $device"; python3 scripts/sim_points.py "$device"; echo "::endgroup::"
-  # 1 the glance, 2 focus, 3 open (Today), 4 Select (the sections), 5 Select (Orders), 6 Select (an order), 7 Down,
-  # 8 Back, 9 Back (the sections), 10 Down, 11 Select (Offers), 12 Select (an offer), 13 Back, 14 Back,
-  # 15 Down, 16 Select (Price drops), 17 Select (a price drop), 18 Back, 19 Back.
-  run "$device" demo monkey.demo.jungle "$FOCUS" "$OPEN" "$SELECT" "$SELECT" "$SELECT" "$DOWN" "$BACK" "$BACK"     "$DOWN" "$SELECT" "$SELECT" "$BACK" "$BACK" "$DOWN" "$SELECT" "$SELECT" "$BACK" "$BACK"
+  # The busy account: 1 the glance, 2 focus, 3 open (Today), 4 Select (the sections), 5 Select (Orders),
+  # 6 Select (an order), 7 Down, 8 Back, 9 Back (the sections), 10 Down, 11 Select (Offers), 12 Select (an offer),
+  # 13 Back, 14 Back, 15 Down, 16 Select (Price drops), 17 Select (a price drop), 18 Back, 19 Back, 20 Back (Today).
+  # 21 Refresh: a failed load, Today says "Not updated".
+  # 22 Refresh: a token with one permission, 23 Select (the sections), 24 Down, 25 Select (a list it may not read),
+  # 26 Back, 27 Back (Today).
+  # 28 Refresh: an empty account, 29 Select (the sections), 30 Select (an empty list).
+  run "$device" demo monkey.demo.jungle "$FOCUS" "$OPEN" "$SELECT" "$SELECT" "$SELECT" "$DOWN" "$BACK" "$BACK" \
+    "$DOWN" "$SELECT" "$SELECT" "$BACK" "$BACK" "$DOWN" "$SELECT" "$SELECT" "$BACK" "$BACK" "$BACK" \
+    "$REFRESH" \
+    "$REFRESH" "$SELECT" "$DOWN" "$SELECT" "$BACK" "$BACK" \
+    "$REFRESH" "$SELECT" "$SELECT"
   # No token: the glance, focus, open (Not connected).
   run "$device" live monkey.jungle "$FOCUS" "$OPEN"
 done

@@ -17,8 +17,13 @@ module Demo {
 (:live)
 module DemoBody {
 
-    //! The glance answer a demo build shows instead of asking the api.
-    function body() as Dictionary {
-        return {} as Dictionary;
+    //! Moves a demo build to its next answer and returns that answer's response code.
+    function advance() as Number {
+        return 200;
+    }
+
+    //! The body of the answer a demo build shows instead of asking the api.
+    function body() as Dictionary or Null {
+        return null;
     }
 }
