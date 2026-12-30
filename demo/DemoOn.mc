@@ -59,7 +59,7 @@ module DemoBody {
             var row = rows[i];
             if (row instanceof Dictionary) {
                 for (var k = 0; k < keys.size(); k++) {
-                    row.put(keys[k], shift(row.get(keys[k]), offset));
+                    row.put(keys[k], shift(row.get(keys[k]) as Object or Null, offset));
                 }
             }
         }
@@ -69,7 +69,7 @@ module DemoBody {
         var answer = DemoFixture.busy();
         var start = IsoTime.dayNumber(FIXTURE_DAY);
         var offset = start == null ? 0 : Ui.today() - start;
-        answer.put("generatedAt", shift(answer.get("generatedAt"), offset));
+        answer.put("generatedAt", shift(answer.get("generatedAt") as Object or Null, offset));
         shiftRows(Json.obj(answer, "orders"), ["eta", "shippedAt", "deliveredAt"] as Array<String>, offset);
         shiftRows(Json.obj(answer, "offers"), ["expiresAt"] as Array<String>, offset);
         return answer;
