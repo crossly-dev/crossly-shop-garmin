@@ -1,0 +1,8 @@
+<resources>
+    <properties>
+        <!-- The Crossly Shop token (crossly_pat_...). Empty until pasted in the phone app. -->
+        <property id="token" type="string"></property>
+        <!-- Only for testing against another environment. -->
+        <property id="apiBase" type="string">https://crossly.net/api</property>
+    </properties>
+</resources>

@@ -1,0 +1,112 @@
+<strings>
+    <string id="AppName">Crossly Shop</string>
+
+    <!-- Glance (loaded in the small glance process, so these carry the glance scope) -->
+    <string id="GlanceTitle" scope="glance">Crossly Shop</string>
+    <string id="GlanceNotConnected" scope="glance">Not connected</string>
+    <string id="GlanceOpen" scope="glance">Open to load</string>
+    <string id="GlanceCounts" scope="glance">Orders $1$  Offers $2$  Drops $3$  Unread $4$</string>
+    <string id="GlanceCountsShort" scope="glance">Orders $1$  Offers $2$</string>
+    <string id="GlanceUnknown" scope="glance">--</string>
+
+    <!-- Not connected -->
+    <string id="NotConnectedTitle">Not connected</string>
+    <string id="NotConnectedBody">On your phone, open the Connect IQ app, open the Crossly Shop settings and paste your Crossly Shop token.</string>
+    <string id="RejectedBody">Crossly did not accept this token. Create a new token on crossly.net and paste it in the app settings on your phone.</string>
+
+    <!-- Today -->
+    <string id="Updating">Updating</string>
+    <string id="NotUpdated">Not updated</string>
+    <string id="NotUpdatedSince">Not updated since $1$</string>
+    <string id="NothingNew">Nothing new</string>
+    <string id="TodayCountsOne">Orders $1$   Offers $2$</string>
+    <string id="TodayCountsTwo">Price drops $1$   Unread $2$</string>
+    <string id="ValueUnknown">--</string>
+
+    <!-- The four sections -->
+    <string id="OrdersLabel">Orders on the way</string>
+    <string id="OffersLabel">Offers waiting on you</string>
+    <string id="DropsLabel">Price drops</string>
+    <string id="UnreadLabel">Unread messages</string>
+    <string id="Refresh">Refresh</string>
+
+    <!-- Orders -->
+    <string id="OrdersTitle">Orders</string>
+    <string id="OrdersEmpty">No orders on the way.</string>
+    <string id="OrderTitle">Order</string>
+    <string id="OrderUntitled">Order</string>
+    <string id="OrderStatusArrives">$1$, arrives $2$</string>
+
+    <!-- Where a parcel is (the six stages of the api) -->
+    <string id="StageProcessing">Getting ready</string>
+    <string id="StageShipped">Shipped</string>
+    <string id="StageInTransit">On its way</string>
+    <string id="StageOutForDelivery">Out for delivery</string>
+    <string id="StageDelivered">Delivered</string>
+    <string id="StageProblem">Delivery problem</string>
+
+    <!-- An arrival day against the watch's own today -->
+    <string id="DayToday">today</string>
+    <string id="DayTomorrow">tomorrow</string>
+    <string id="DayYesterday">yesterday</string>
+
+    <!-- Details: what each fact is (shown under its value) -->
+    <string id="DetailItem">Item</string>
+    <string id="DetailStatus">Status</string>
+    <string id="DetailArrives">Arrives</string>
+    <string id="DetailCarrier">Carrier</string>
+    <string id="DetailLatest">Latest</string>
+    <string id="DetailShipped">Shipped</string>
+    <string id="DetailDelivered">Delivered</string>
+    <string id="DetailOrderNumber">Order number</string>
+    <string id="DetailOffer">Offer</string>
+    <string id="DetailPayBy">Pay by</string>
+    <string id="DetailAnswerBy">Answer by</string>
+    <string id="DetailListedAt">Listed at</string>
+    <string id="DetailItems">Items</string>
+    <string id="DetailNext">Next</string>
+    <string id="DetailNow">Now</string>
+    <string id="DetailWas">Was</string>
+    <string id="DetailSavedIn">Saved in</string>
+
+    <!-- Offers -->
+    <string id="OffersTitle">Offers</string>
+    <string id="OfferTitle">Offer</string>
+    <string id="OffersEmpty">No offers are waiting on you.</string>
+    <string id="OfferUntitled">Offer</string>
+    <string id="OfferAwaitingYou">Waiting for your answer</string>
+    <string id="OfferToPay">Accepted, waiting for payment</string>
+    <string id="OfferAnswerBy">Answer by $1$</string>
+    <string id="OfferPayBy">Pay by $1$</string>
+    <string id="OffersWhere">Answer and pay in Crossly Shop on your phone.</string>
+
+    <!-- Price drops -->
+    <string id="DropsTitle">Price drops</string>
+    <string id="DropTitle">Price drop</string>
+    <string id="DropsEmpty">No price drops on your watchlist or wishlists.</string>
+    <string id="DropUntitled">Untitled</string>
+    <string id="DropWas">Was $1$</string>
+    <string id="DropWatchlist">Watchlist</string>
+    <string id="DropWishlist">Wishlist</string>
+
+    <!-- Shared -->
+    <string id="ListMore">Showing $1$ of $2$. See the rest in Crossly Shop on your phone.</string>
+    <string id="ListOnPhone">See them in Crossly Shop on your phone.</string>
+    <string id="SectionUnreadable">This token isn't allowed to read that.</string>
+    <string id="MissingScope">Missing: $1$</string>
+    <string id="Loading">Loading</string>
+    <string id="RetryHint">Press Select or tap to try again.</string>
+    <string id="ErrorPhone">No phone connection. Open Garmin Connect on your phone and keep it nearby.</string>
+    <string id="ErrorNetwork">Can't reach Crossly. Check your phone's internet connection.</string>
+    <string id="ErrorForbidden">This token isn't allowed to read that. Create a token with the four read permissions.</string>
+    <string id="ErrorTooLarge">That is too much data for this watch. Open Crossly Shop on your phone.</string>
+    <string id="ErrorBusy">Too many requests. Wait a minute.</string>
+    <string id="ErrorInsecure">The API address in the settings must start with https.</string>
+    <string id="ErrorServer">Crossly couldn't load this right now.</string>
+    <string id="ErrorUnreadable">Crossly sent something this watch could not read.</string>
+
+    <!-- Settings (shown in the Connect IQ app on the phone) -->
+    <string id="SettingTokenTitle">Crossly Shop token</string>
+    <string id="SettingTokenPrompt">crossly_pat_...</string>
+    <string id="SettingApiBaseTitle">API address (leave as it is)</string>
+</strings>

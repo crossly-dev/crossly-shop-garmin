@@ -1,0 +1,17 @@
+# Build output
+bin/
+*.prg
+*.iq
+*.prg.debug.xml
+
+# Developer keys: never commit one
+.key/
+*.der
+*.pem
+developer_key*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

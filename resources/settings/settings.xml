@@ -1,0 +1,10 @@
+<resources>
+    <settings>
+        <setting propertyKey="@Properties.token" title="@Strings.SettingTokenTitle" prompt="@Strings.SettingTokenPrompt">
+            <settingConfig type="alphaNumeric" maxLength="200" />
+        </setting>
+        <setting propertyKey="@Properties.apiBase" title="@Strings.SettingApiBaseTitle">
+            <settingConfig type="alphaNumeric" maxLength="200" />
+        </setting>
+    </settings>
+</resources>

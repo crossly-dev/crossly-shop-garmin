@@ -1,0 +1,2 @@
+# Compiler warnings that do not fail CI, one extended regular expression per line (matched against the whole
+# "WARNING: ..." line). Every other warning fails the build. Keep this list short and explain each entry.

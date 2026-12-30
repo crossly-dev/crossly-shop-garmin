@@ -1,0 +1,76 @@
+name: Release
+
+# On a version tag (v1.2.3): build the Connect IQ Store package (.iq) signed with the developer key, and attach it
+# to a GitHub release. Uploading the .iq to the Connect IQ Store stays a manual step (see STORE.md).
+#
+# The key comes from the repository secret GARMIN_DEVELOPER_KEY: the DER private key, base64 encoded
+#   base64 -w0 developer_key.der
+# The store ties an app to the key of its first upload, so every release must be signed with that same key.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  CONNECTIQ_IMAGE: ghcr.io/matco/connectiq-tester:v2.11.0@sha256:802009faf9d65f4c321c059038272e027a79b120cf932abbb00856ae7cc4204f
+
+jobs:
+  release:
+    name: Store package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Developer key
+        id: key
+        env:
+          GARMIN_DEVELOPER_KEY: ${{ secrets.GARMIN_DEVELOPER_KEY }}
+        run: |
+          if [ -z "$GARMIN_DEVELOPER_KEY" ]; then
+            echo "::warning title=No developer key::The secret GARMIN_DEVELOPER_KEY is not set, so no store package was built and no release was created. Add the secret (base64 of developer_key.der) and push the tag again."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mkdir -p .key
+          printf '%s' "$GARMIN_DEVELOPER_KEY" | base64 -d > .key/developer_key.der
+          if ! openssl pkey -inform DER -in .key/developer_key.der -noout 2>/dev/null; then
+            echo "::error title=Bad developer key::GARMIN_DEVELOPER_KEY is not a base64 encoded DER private key."
+            rm -rf .key
+            exit 1
+          fi
+          echo "present=true" >> "$GITHUB_OUTPUT"
+
+      - name: The tag matches the manifest version
+        if: steps.key.outputs.present == 'true'
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! grep -q "version=\"$version\"" manifest.xml; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the version in manifest.xml"
+            exit 1
+          fi
+
+      - name: Build the store package
+        if: steps.key.outputs.present == 'true'
+        run: |
+          docker run --rm --entrypoint /bin/bash -v "$PWD:/app" -w /app \
+            -e MODE=release -e VERSION="${GITHUB_REF_NAME#v}" -e KEY_PATH=/app/.key/developer_key.der \
+            "$CONNECTIQ_IMAGE" scripts/ci.sh
+          rm -rf .key
+          cat bin/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the key
+        if: always()
+        run: rm -rf .key
+
+      - name: Create the GitHub release
+        if: steps.key.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "bin/crossly-shop-garmin-${GITHUB_REF_NAME#v}.iq" \
+            --repo "$GITHUB_REPOSITORY" --title "Crossly Shop for Garmin ${GITHUB_REF_NAME#v}" --generate-notes

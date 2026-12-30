@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Connect IQ SDK 9.3.0 with the device files, fonts and simulator: https://github.com/matco/connectiq-tester
+  # Pinned by digest. To move to a newer SDK, change the tag and the digest together.
+  CONNECTIQ_IMAGE: ghcr.io/matco/connectiq-tester:v2.11.0@sha256:802009faf9d65f4c321c059038272e027a79b120cf932abbb00856ae7cc4204f
+
+jobs:
+  build:
+    name: Compile, unit tests, package
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Generated files are up to date
+        # monkey*.jungle, the manifest's product list, the icons and the Monkey C fixtures come from devices.json,
+        # brand/icon-1024.png and fixtures/*.json.
+        # PNG bytes can differ between zlib versions, so only the text files are compared.
+        run: |
+          node scripts/generate.mjs
+          git diff --exit-code -- . ':(exclude)*.png'
+          test -z "$(git status --porcelain -- . ':(exclude)*.png')"
+
+      - name: Compile, run the unit tests in the simulator, package
+        run: |
+          docker run --rm --entrypoint /bin/bash -v "$PWD:/app" -w /app \
+            -e MODE=ci -e VERSION="${GITHUB_SHA::7}" \
+            "$CONNECTIQ_IMAGE" scripts/ci.sh
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f bin/summary.md ]; then cat bin/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload the builds
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: crossly-shop-garmin-${{ github.sha }}
+          path: |
+            bin/*.prg
+            bin/*.iq
+          if-no-files-found: error
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-${{ github.sha }}
+          path: bin/logs
+          if-no-files-found: ignore
+
+  screens:
+    name: Run in the simulator, screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run the app in the simulator and take screenshots
+        run: |
+          docker run --rm --entrypoint /bin/bash -v "$PWD:/app" -w /app "$CONNECTIQ_IMAGE" scripts/screens.sh
+
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screens-${{ github.sha }}
+          path: |
+            bin/screens
+            bin/logs
+          if-no-files-found: ignore
