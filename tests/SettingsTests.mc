@@ -45,10 +45,10 @@ function cacheKeepsTheSummaryPerToken(logger as Logger) as Boolean {
         logger.error("nothing cached");
         return false;
     }
-    var ok = Check.eq(logger, "headline", cached.get(Key.HEADLINE), "On its way: Le Creuset Dutch oven 5.5 qt, flame");
-    ok = Check.eq(logger, "orders", cached.get(Key.ORDERS), 2) && ok;
+    var ok = Check.at(logger, "headline", cached, Key.HEADLINE, "On its way: Le Creuset Dutch oven 5.5 qt, flame");
+    ok = Check.at(logger, "orders", cached, Key.ORDERS, 2) && ok;
     ok = Check.yes(logger, "a count that was not readable is not stored", !cached.hasKey(Key.OFFERS)) && ok;
-    ok = Check.eq(logger, "loaded at", cached.get(Cache.LOADED_AT), 1798653851) && ok;
+    ok = Check.at(logger, "loaded at", cached, Cache.LOADED_AT, 1798653851) && ok;
     ok = Check.eq(logger, "another token sees nothing", Cache.summary("crossly_pat_two"), null) && ok;
     Cache.markRejected("crossly_pat_one");
     ok = Check.eq(logger, "a rejected token loses its summary", Cache.summary("crossly_pat_one"), null) && ok;
@@ -66,13 +66,19 @@ function cachePersistStoresALoadForTheCurrentToken(logger as Logger) as Boolean 
     var ok = Check.eq(logger, "a failed load stores nothing", Cache.summary("crossly_pat_persist"), null);
     Cache.persist(Summary.outcome(200, Fixtures.busy()));
     var cached = Cache.summary("crossly_pat_persist");
-    ok = Check.eq(logger, "orders", cached == null ? null : cached.get(Key.ORDERS), 4) && ok;
+    ok = Check.yes(logger, "a good load is stored", cached != null) && ok;
+    if (cached != null) {
+        ok = Check.at(logger, "orders", cached, Key.ORDERS, 4) && ok;
+    }
     Cache.persist(Summary.outcome(404, null));
     Cache.persist(Summary.outcome(429, Fixtures.rateLimited()));
     Cache.persist(Summary.outcome(403, Fixtures.insufficientScope()));
     Cache.persist(Summary.outcome(-104, null));
     cached = Cache.summary("crossly_pat_persist");
-    ok = Check.eq(logger, "404, 429, 403 and no phone keep the last answer", cached == null ? null : cached.get(Key.ORDERS), 4) && ok;
+    ok = Check.yes(logger, "404, 429, 403 and no phone keep the last answer", cached != null) && ok;
+    if (cached != null) {
+        ok = Check.at(logger, "and it is the same answer", cached, Key.ORDERS, 4) && ok;
+    }
     ok = Check.yes(logger, "and keep the token", !Cache.isRejected("crossly_pat_persist")) && ok;
     Cache.persist(Summary.outcome(401, Fixtures.invalidToken()));
     ok = Check.yes(logger, "a 401 marks the token", Cache.isRejected("crossly_pat_persist")) && ok;

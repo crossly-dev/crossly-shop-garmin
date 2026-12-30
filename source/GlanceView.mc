@@ -1,6 +1,7 @@
-// The glance: the headline and the counts of the last loaded answer, in the watch's glance list. It reads the stored
-// summary only (the app and the background refresh fill it), so it costs no request and fits the small glance
-// memory.
+// The glance: the headline of the last loaded answer, in the watch's glance list, on two short lines: what happened
+// and the item it is about ("Out for delivery" / "Nike Dunk Low Panda..."). When the headline names no item, the
+// second line is the counts, as many of the four as fit. It reads the stored summary only (the app and the
+// background refresh fill it), so it costs no request and fits the small glance memory.
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
@@ -43,6 +44,7 @@ class ShopGlanceView extends WatchUi.GlanceView {
         }
 
         var lineFont = font;
+        var titleFont = font;
         var title = WatchUi.loadResource(Rez.Strings.GlanceTitle) as String;
         var line = WatchUi.loadResource(Rez.Strings.GlanceOpen) as String;
         var token = Prefs.token();
@@ -54,20 +56,39 @@ class ShopGlanceView extends WatchUi.GlanceView {
                 var unknown = WatchUi.loadResource(Rez.Strings.GlanceUnknown) as String;
                 // The first line is the one thing that matters most; the app's name when there is nothing new.
                 var headline = summary.get(Key.HEADLINE);
+                var subject = "";
                 if (headline instanceof String && headline.length() > 0) {
-                    title = headline;
+                    title = Fmt.headlineStatus(headline);
+                    subject = Fmt.headlineSubject(headline);
+                    if (dc.getTextWidthInPixels(title, font) > width) {
+                        titleFont = Graphics.FONT_XTINY;
+                    }
                 }
-                var orders = countText(summary, Key.ORDERS, unknown);
-                var offers = countText(summary, Key.OFFERS, unknown);
-                line = Lang.format(WatchUi.loadResource(Rez.Strings.GlanceCounts) as String, [
-                    orders, offers, countText(summary, Key.DROPS, unknown), countText(summary, Key.UNREAD, unknown)
-                ]);
-                if (dc.getTextWidthInPixels(line, font) > width) {
-                    if (dc.getTextWidthInPixels(line, Graphics.FONT_XTINY) <= width) {
-                        lineFont = Graphics.FONT_XTINY;
-                    } else {
-                        // Too narrow for four: the two that ask something of the buyer.
-                        line = Lang.format(WatchUi.loadResource(Rez.Strings.GlanceCountsShort) as String, [orders, offers]);
+                if (subject.length() > 0) {
+                    line = subject;
+                } else {
+                    // As many of the four counts as the line holds, the most pressing first.
+                    var parts = [
+                        Lang.format(WatchUi.loadResource(Rez.Strings.GlanceOrders) as String, [countText(summary, Key.ORDERS, unknown)]),
+                        Lang.format(WatchUi.loadResource(Rez.Strings.GlanceOffers) as String, [countText(summary, Key.OFFERS, unknown)]),
+                        Lang.format(WatchUi.loadResource(Rez.Strings.GlanceDrops) as String, [countText(summary, Key.DROPS, unknown)]),
+                        Lang.format(WatchUi.loadResource(Rez.Strings.GlanceUnread) as String, [countText(summary, Key.UNREAD, unknown)])
+                    ] as Array<String>;
+                    line = parts[0];
+                    for (var shown = parts.size(); shown > 1; shown--) {
+                        var joined = parts[0];
+                        for (var i = 1; i < shown; i++) {
+                            joined += "  " + parts[i];
+                        }
+                        if (dc.getTextWidthInPixels(joined, font) <= width) {
+                            line = joined;
+                            break;
+                        }
+                        if (dc.getTextWidthInPixels(joined, Graphics.FONT_XTINY) <= width) {
+                            line = joined;
+                            lineFont = Graphics.FONT_XTINY;
+                            break;
+                        }
                     }
                 }
             }
@@ -76,7 +97,7 @@ class ShopGlanceView extends WatchUi.GlanceView {
         var lineHeight = dc.getFontHeight(font);
         var top = (height - 2 * lineHeight) / 2;
         dc.setColor(0x10B981, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(0, top, font, clip(dc, title, font, width), Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(0, top, titleFont, clip(dc, title, titleFont, width), Graphics.TEXT_JUSTIFY_LEFT);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(0, top + lineHeight, lineFont, clip(dc, line, lineFont, width), Graphics.TEXT_JUSTIFY_LEFT);
     }

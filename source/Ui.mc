@@ -102,19 +102,36 @@ module Ui {
         return Lang.format(text(Rez.Strings.NotUpdatedSince), [when]);
     }
 
-    //! "Orders on the way" worded with its arrival day: "On its way, arrives tomorrow". Just the stage without one.
+    //! Where an order is, with its arrival day: "On its way, tomorrow". Just the stage without a day, and for a
+    //! delivered order. A list row's second line does not scroll and holds about 22 characters on a small round
+    //! watch, so there is no "arrives" in it; the order's own screen has Status and Arrives as two facts.
     function orderStatus(order as OrderItem) as String {
         var stage = stageText(order.stage);
         var day = dayText(order.eta);
         if (day == null || order.stage.equals(ShopData.STAGE_DELIVERED)) {
             return stage;
         }
-        return Lang.format(text(Rez.Strings.OrderStatusArrives), [stage, day]);
+        return Lang.format(text(Rez.Strings.OrderStatusShort), [stage, day]);
     }
 
-    //! "Pay by 3:15 PM" for an accepted offer, "Answer by Dec 31, 4:00 PM" for one to answer. Null without a time.
+    //! For a list row: the clock time of an instant on the watch's own today, else its date alone ("Dec 31").
+    function shortWhenText(epoch as Number) as String or Null {
+        if (epoch <= 0) {
+            return null;
+        }
+        var then = Gregorian.info(new Time.Moment(epoch), Time.FORMAT_SHORT);
+        var month = then.month as Number;
+        var day = then.day as Number;
+        if (IsoTime.daysFromCivil(then.year as Number, month, day) == today()) {
+            return Fmt.clock(then.hour as Number, then.min as Number, System.getDeviceSettings().is24Hour);
+        }
+        return Fmt.monthName(month) + " " + day.toString();
+    }
+
+    //! "Pay by 3:15 PM" for an accepted offer, "Answer by Dec 31" for one to answer. Null without a time.
+    //! The offer's own screen has the full date and time.
     function offerDeadline(offer as Offer) as String or Null {
-        var when = whenText(offer.expiresAt);
+        var when = shortWhenText(offer.expiresAt);
         if (when == null) {
             return null;
         }
@@ -159,7 +176,7 @@ class Paragraph {
                 :justification => Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER,
                 :locX => WatchUi.LAYOUT_HALIGN_CENTER,
                 :locY => height * top / 100,
-                :width => width * (Ui.isRound() ? 74 : 88) / 100,
+                :width => width * (Ui.isRound() ? 74 : 90) / 100,
                 :height => height * band / 100
             });
             _area = area;
@@ -181,6 +198,8 @@ class MessagePanel {
         Ui.clear(dc);
         dc.setColor(Ui.ACCENT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dc.getWidth() / 2, dc.getHeight() * 13 / 100, Graphics.FONT_SMALL, title, Graphics.TEXT_JUSTIFY_CENTER);
-        _paragraph.draw(dc, body, 29, 54, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>);
+        // A rectangular screen keeps its width to the bottom, so the paragraph may run further down there.
+        var round = Ui.isRound();
+        _paragraph.draw(dc, body, round ? 29 : 27, round ? 54 : 66, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>);
     }
 }

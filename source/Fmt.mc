@@ -60,6 +60,26 @@ module Fmt {
         return currency + " " + text;
     }
 
+    //! The api writes a headline as "<what happened>: <the item>" ("Out for delivery: Nike Dunk Low Panda").
+    //! A glance line holds about 14 characters, so the glance shows the two halves on its two lines.
+    //! The first half; the whole text when it has no ": " in it ("2 unread messages", or a kind added later).
+    function headlineStatus(text as String) as String {
+        var at = text.find(": ");
+        if (at == null || at == 0) {
+            return text;
+        }
+        return Txt.slice(text, 0, at);
+    }
+
+    //! The second half: the item. "" when the headline has none.
+    function headlineSubject(text as String) as String {
+        var at = text.find(": ");
+        if (at == null || at == 0) {
+            return "";
+        }
+        return Txt.trim(Txt.slice(text, at + 2, text.length()));
+    }
+
     function count(value as Number or Null, unknown as String) as String {
         return value == null ? unknown : group(value.toString());
     }

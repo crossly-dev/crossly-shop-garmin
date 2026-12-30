@@ -7,12 +7,12 @@ import Toybox.Test;
 function summaryOfAnEmptyAccount(logger as Logger) as Boolean {
     var result = Summary.outcome(200, Fixtures.empty());
     var ok = Check.yes(logger, "a good load", Summary.succeeded(result));
-    ok = Check.eq(logger, "nothing new: no headline text", result.get(Key.HEADLINE), "") && ok;
-    ok = Check.eq(logger, "orders", result.get(Key.ORDERS), 0) && ok;
-    ok = Check.eq(logger, "offers", result.get(Key.OFFERS), 0) && ok;
-    ok = Check.eq(logger, "price drops", result.get(Key.DROPS), 0) && ok;
-    ok = Check.eq(logger, "unread", result.get(Key.UNREAD), 0) && ok;
-    ok = Check.eq(logger, "refresh", result.get(Key.REFRESH), 900) && ok;
+    ok = Check.at(logger, "nothing new: no headline text", result, Key.HEADLINE, "") && ok;
+    ok = Check.at(logger, "orders", result, Key.ORDERS, 0) && ok;
+    ok = Check.at(logger, "offers", result, Key.OFFERS, 0) && ok;
+    ok = Check.at(logger, "price drops", result, Key.DROPS, 0) && ok;
+    ok = Check.at(logger, "unread", result, Key.UNREAD, 0) && ok;
+    ok = Check.at(logger, "refresh", result, Key.REFRESH, 900) && ok;
     ok = Check.yes(logger, "no failure", !result.hasKey(Key.FAILURE)) && ok;
     return ok;
 }
@@ -21,11 +21,11 @@ function summaryOfAnEmptyAccount(logger as Logger) as Boolean {
 function summaryOfABusyAccount(logger as Logger) as Boolean {
     var result = Summary.outcome(200, Fixtures.busy());
     var ok = Check.yes(logger, "a good load", Summary.succeeded(result));
-    ok = Check.eq(logger, "headline", result.get(Key.HEADLINE), "Out for delivery: Nike Dunk Low Panda, men's 10.5") && ok;
-    ok = Check.eq(logger, "orders: the count, not the rows listed", result.get(Key.ORDERS), 4) && ok;
-    ok = Check.eq(logger, "offers: to answer plus to pay", result.get(Key.OFFERS), 2) && ok;
-    ok = Check.eq(logger, "price drops", result.get(Key.DROPS), 3) && ok;
-    ok = Check.eq(logger, "unread", result.get(Key.UNREAD), 2) && ok;
+    ok = Check.at(logger, "headline", result, Key.HEADLINE, "Out for delivery: Nike Dunk Low Panda, men's 10.5") && ok;
+    ok = Check.at(logger, "orders: the count, not the rows listed", result, Key.ORDERS, 4) && ok;
+    ok = Check.at(logger, "offers: to answer plus to pay", result, Key.OFFERS, 2) && ok;
+    ok = Check.at(logger, "price drops", result, Key.DROPS, 3) && ok;
+    ok = Check.at(logger, "unread", result, Key.UNREAD, 2) && ok;
     return ok;
 }
 
@@ -34,8 +34,8 @@ function summaryOfABusyAccount(logger as Logger) as Boolean {
 function summaryOfATokenThatReadsOrdersOnly(logger as Logger) as Boolean {
     var result = Summary.outcome(200, Fixtures.ordersOnly());
     var ok = Check.yes(logger, "a good load", Summary.succeeded(result));
-    ok = Check.eq(logger, "headline", result.get(Key.HEADLINE), "On its way: Le Creuset Dutch oven 5.5 qt, flame") && ok;
-    ok = Check.eq(logger, "orders", result.get(Key.ORDERS), 2) && ok;
+    ok = Check.at(logger, "headline", result, Key.HEADLINE, "On its way: Le Creuset Dutch oven 5.5 qt, flame") && ok;
+    ok = Check.at(logger, "orders", result, Key.ORDERS, 2) && ok;
     ok = Check.yes(logger, "offers unknown", !result.hasKey(Key.OFFERS)) && ok;
     ok = Check.yes(logger, "price drops unknown", !result.hasKey(Key.DROPS)) && ok;
     ok = Check.yes(logger, "unread unknown", !result.hasKey(Key.UNREAD)) && ok;
@@ -103,9 +103,9 @@ function summaryCountsThatAreNotCounts(logger as Logger) as Boolean {
     body.put("unreadMessages", "2");
     var result = Summary.fromBody(body);
     var ok = Check.yes(logger, "a negative count is unknown", !result.hasKey(Key.ORDERS));
-    ok = Check.eq(logger, "one readable half of offers still counts", result.get(Key.OFFERS), 2) && ok;
-    ok = Check.eq(logger, "a count beyond any account is held", result.get(Key.DROPS), Json.COUNT_CEILING) && ok;
-    ok = Check.eq(logger, "a numeric string is read", result.get(Key.UNREAD), 2) && ok;
+    ok = Check.at(logger, "one readable half of offers still counts", result, Key.OFFERS, 2) && ok;
+    ok = Check.at(logger, "a count beyond any account is held", result, Key.DROPS, Json.COUNT_CEILING) && ok;
+    ok = Check.at(logger, "a numeric string is read", result, Key.UNREAD, 2) && ok;
     return ok;
 }
 
@@ -129,7 +129,7 @@ function summaryFieldsAddedLaterAreIgnored(logger as Logger) as Boolean {
     body.put("apiVersion", 2);
     var result = Summary.outcome(200, body);
     var ok = Check.yes(logger, "a good load", Summary.succeeded(result));
-    ok = Check.eq(logger, "orders", result.get(Key.ORDERS), 4) && ok;
+    ok = Check.at(logger, "orders", result, Key.ORDERS, 4) && ok;
     ok = Check.eq(logger, "nothing extra is kept", result.size(), 6) && ok;
     return ok;
 }

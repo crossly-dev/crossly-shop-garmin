@@ -135,7 +135,8 @@ module Screens {
         return title != null ? title : Ui.text(Rez.Strings.OfferUntitled);
     }
 
-    //! "$52.00, Pay by 3:15 PM". Without a trustworthy currency there is no amount, only the deadline.
+    //! "$52.00, Pay by 3:15 PM" or "$52.00, Pay by Dec 31". Without a trustworthy currency there is no amount, only
+    //! the deadline.
     function offerSummary(offer as Offer) as String or Null {
         return Txt.joinParts([Fmt.money(offer.amount, offer.currency), Ui.offerDeadline(offer)] as Array<String or Null>, ", ");
     }

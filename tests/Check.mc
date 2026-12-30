@@ -17,6 +17,11 @@ module Check {
         return same;
     }
 
+    //! eq() on one value of a dictionary.
+    function at(logger as Logger, what as String, dict as Dictionary, key as String, expected as Object or Null) as Boolean {
+        return eq(logger, what, dict.get(key) as Object or Null, expected);
+    }
+
     function near(logger as Logger, what as String, actual as Double or Null, expected as Double) as Boolean {
         var same = false;
         if (actual != null) {

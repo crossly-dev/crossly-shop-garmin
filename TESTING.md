@@ -19,14 +19,14 @@ Five ways to test, from the fastest to the most real. The first three need no wa
 
 ## 1. Unit tests
 
-The pure logic lives in modules with no screen code, and is covered by 74 `Toybox.Test` tests in `tests/`:
+The pure logic lives in modules with no screen code, and is covered by 75 `Toybox.Test` tests in `tests/`:
 
 | File | Tests | Covers |
 | --- | --- | --- |
 | `TxtTests.mc` | 8 | trimming, token and API address clean-up, joining, currency codes, the ellipsis |
 | `JsonTests.mc` | 7 | lenient reading of numbers, strings, booleans, objects and arrays; counts; amounts; NaN and infinity |
 | `ApiTests.mc` | 9 | every HTTP status and every `Communications` error code maps to the right failure; the request's parameters; the "ask for less" plan |
-| `FmtTests.mc` | 11 | money in dollars, in other currencies, with no and with three decimals, with no currency; counts; days against today; clock times; deadlines |
+| `FmtTests.mc` | 12 | money in dollars, in other currencies, with no and with three decimals, with no currency; counts; days against today; clock times; deadlines; the two halves of a headline |
 | `IsoTimeTests.mc` | 4 | ISO 8601 instants and calendar days, and unreadable ones |
 | `SummaryTests.mc` | 15 | the headline and the four counts from the empty, busy and orders-only examples; unknown headline kinds; sections of the wrong type; an answer that is not a glance; 401, 403, 429, 404 and their bodies; the refresh interval |
 | `ShopDataTests.mc` | 14 | orders, offers and price drops from the examples; unknown stage, offer kind and source; entries without an id; amounts without a currency; odd values; clipped titles |
@@ -68,7 +68,7 @@ monkeydo bin/test-fenix7.prg fenix7 -t     # all tests
 monkeydo bin/test-fenix7.prg fenix7 -t fmtMoneyInDollars   # one test
 ```
 
-The run ends with a table and a line like `PASSED (passed=74, failed=0, errors=0)`. `monkeydo` does not return a
+The run ends with a table and a line like `PASSED (passed=75, failed=0, errors=0)`. `monkeydo` does not return a
 useful exit code for test runs, so scripts must read that line.
 
 ## 2. Simulator
@@ -138,7 +138,7 @@ Job **Compile, unit tests, package** (`scripts/ci.sh`):
    (which is empty).
 5. Compiles the demo variant.
 6. Compiles the app with the tests (`-t`) and runs them in the headless simulator (Xvfb) on `fenix7`, `venu3` and
-   `venusq2`. It fails unless the result line says `PASSED` and all 74 tests ran.
+   `venusq2`. It fails unless the result line says `PASSED` and all 75 tests ran.
 7. Builds the store package (`monkeyc -e -r`): one `.iq` holding a release build for each of the 73 watches.
 8. Uploads the `.prg` files, the `.iq` and the logs as artifacts, and writes a summary with the device table.
 

@@ -56,16 +56,18 @@ class MainView extends WatchUi.View {
         }
         var small = [Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>;
         dc.setColor(Ui.ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, height * 11 / 100, Ui.fit(dc, header, small, width * 62 / 100), header, Graphics.TEXT_JUSTIFY_CENTER);
+        var round = Ui.isRound();
+        dc.drawText(centerX, height * (round ? 11 : 6) / 100, Ui.fit(dc, header, small, width * (round ? 62 : 90) / 100), header, Graphics.TEXT_JUSTIFY_CENTER);
 
         var headline = summary.get(Key.HEADLINE);
         var line = (headline instanceof String && headline.length() > 0) ? headline : Ui.text(Rez.Strings.NothingNew);
-        _headline.draw(dc, line, 24, 34, [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>);
+        // A rectangular screen keeps its width at the top, so the headline gets a taller band there.
+        _headline.draw(dc, line, round ? 24 : 18, round ? 34 : 42, [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY] as Array<FontDefinition>);
 
         // The four counts, two to a line. The full names are one step down, in the list.
         var first = Lang.format(Ui.text(Rez.Strings.TodayCountsOne), [countText(summary, Key.ORDERS), countText(summary, Key.OFFERS)]);
         var second = Lang.format(Ui.text(Rez.Strings.TodayCountsTwo), [countText(summary, Key.DROPS), countText(summary, Key.UNREAD)]);
-        var limit = width * (Ui.isRound() ? 70 : 88) / 100;
+        var limit = width * (round ? 70 : 90) / 100;
         var font = Ui.fit(dc, second, small, limit);
         if (dc.getTextWidthInPixels(first, font) > limit) {
             font = Graphics.FONT_XTINY;

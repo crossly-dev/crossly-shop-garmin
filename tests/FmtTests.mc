@@ -63,6 +63,21 @@ function fmtMoneyShowsNothingWithoutACurrency(logger as Logger) as Boolean {
     return ok;
 }
 
+//! The glance shows a headline on two short lines: what happened, and the item.
+(:test)
+function fmtHeadlineHalves(logger as Logger) as Boolean {
+    var headline = "Out for delivery: Nike Dunk Low Panda, men's 10.5";
+    var ok = Check.eq(logger, "status", Fmt.headlineStatus(headline), "Out for delivery");
+    ok = Check.eq(logger, "subject", Fmt.headlineSubject(headline), "Nike Dunk Low Panda, men's 10.5") && ok;
+    ok = Check.eq(logger, "no item: the whole line", Fmt.headlineStatus("2 unread messages"), "2 unread messages") && ok;
+    ok = Check.eq(logger, "no item: no subject", Fmt.headlineSubject("2 unread messages"), "") && ok;
+    ok = Check.eq(logger, "a colon inside the title splits once", Fmt.headlineSubject("Price drop: Lens 24-70: f/2.8"), "Lens 24-70: f/2.8") && ok;
+    ok = Check.eq(logger, "a time is not a split", Fmt.headlineStatus("Pay by 3:15 PM"), "Pay by 3:15 PM") && ok;
+    ok = Check.eq(logger, "empty", Fmt.headlineStatus(""), "") && ok;
+    ok = Check.eq(logger, "nothing before the colon", Fmt.headlineStatus(": odd"), ": odd") && ok;
+    return ok;
+}
+
 (:test)
 function fmtCountShowsUnknownForNull(logger as Logger) as Boolean {
     var ok = Check.eq(logger, "null", Fmt.count(null, "--"), "--");

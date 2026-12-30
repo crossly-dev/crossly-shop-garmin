@@ -5,14 +5,16 @@
     <string id="GlanceTitle" scope="glance">Crossly Shop</string>
     <string id="GlanceNotConnected" scope="glance">Not connected</string>
     <string id="GlanceOpen" scope="glance">Open to load</string>
-    <string id="GlanceCounts" scope="glance">Orders $1$  Offers $2$  Drops $3$  Unread $4$</string>
-    <string id="GlanceCountsShort" scope="glance">Orders $1$  Offers $2$</string>
+    <string id="GlanceOrders" scope="glance">Orders $1$</string>
+    <string id="GlanceOffers" scope="glance">Offers $1$</string>
+    <string id="GlanceDrops" scope="glance">Drops $1$</string>
+    <string id="GlanceUnread" scope="glance">Unread $1$</string>
     <string id="GlanceUnknown" scope="glance">--</string>
 
     <!-- Not connected -->
     <string id="NotConnectedTitle">Not connected</string>
-    <string id="NotConnectedBody">On your phone, open the Connect IQ app, open the Crossly Shop settings and paste your Crossly Shop token.</string>
-    <string id="RejectedBody">Crossly did not accept this token. Create a new token on crossly.net and paste it in the app settings on your phone.</string>
+    <string id="NotConnectedBody">In the Connect IQ app on your phone, open the Crossly Shop settings and paste your token.</string>
+    <string id="RejectedBody">Crossly did not accept this token. Paste a new one in the app settings on your phone.</string>
 
     <!-- Today -->
     <string id="Updating">Updating</string>
@@ -35,7 +37,7 @@
     <string id="OrdersEmpty">No orders on the way.</string>
     <string id="OrderTitle">Order</string>
     <string id="OrderUntitled">Order</string>
-    <string id="OrderStatusArrives">$1$, arrives $2$</string>
+    <string id="OrderStatusShort">$1$, $2$</string>
 
     <!-- Where a parcel is (the six stages of the api) -->
     <string id="StageProcessing">Getting ready</string>
@@ -96,9 +98,9 @@
     <string id="MissingScope">Missing: $1$</string>
     <string id="Loading">Loading</string>
     <string id="RetryHint">Press Select or tap to try again.</string>
-    <string id="ErrorPhone">No phone connection. Open Garmin Connect on your phone and keep it nearby.</string>
-    <string id="ErrorNetwork">Can't reach Crossly. Check your phone's internet connection.</string>
-    <string id="ErrorForbidden">This token isn't allowed to read that. Create a token with the four read permissions.</string>
+    <string id="ErrorPhone">No phone connection. Open Garmin Connect on your phone.</string>
+    <string id="ErrorNetwork">Can't reach Crossly. Check your phone's connection.</string>
+    <string id="ErrorForbidden">This token isn't allowed to read that.</string>
     <string id="ErrorTooLarge">That is too much data for this watch. Open Crossly Shop on your phone.</string>
     <string id="ErrorBusy">Too many requests. Wait a minute.</string>
     <string id="ErrorInsecure">The API address in the settings must start with https.</string>
