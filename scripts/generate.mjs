@@ -202,8 +202,20 @@ write('tests/Fixtures.mc', [
   '',
 ].join('\n'));
 
-// The same reading of the busy example as Summary.fromBody (a unit test checks that they agree).
-const busy = fixtures.busy;
+// The demo build is what the store screenshots are taken from, and a store listing must not show other companies'
+// product names. So the demo shows the contract's examples with the item titles of fixtures/demo-titles.json
+// (brand name -> plain description). The unit tests keep reading the examples verbatim.
+const demoTitles = Object.entries(JSON.parse(readFileSync(join(root, 'fixtures', 'demo-titles.json'), 'utf8')));
+function neutral(value) {
+  if (typeof value === 'string') return demoTitles.reduce((text, [from, to]) => text.split(from).join(to), value);
+  if (Array.isArray(value)) return value.map(neutral);
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, neutral(item)]));
+  return value;
+}
+const demoFixtures = { busy: neutral(fixtures.busy), ordersOnly: neutral(fixtures.ordersOnly), empty: fixtures.empty };
+
+// The same reading of the busy example as Summary.fromBody.
+const busy = demoFixtures.busy;
 const demoSummary = {
   h: busy.headline.kind === 'none' ? '' : busy.headline.text,
   ra: busy.refreshAfterSeconds,
@@ -226,7 +238,7 @@ write('demo/DemoFixture.mc', [
   '',
   '(:demo)',
   'module DemoFixture {',
-  ...['busy', 'ordersOnly', 'empty'].map((name) => `\n    function ${name}() as Dictionary {\n        return ${monkey(fixtures[name], 8)};\n    }`),
+  ...['busy', 'ordersOnly', 'empty'].map((name) => `\n    function ${name}() as Dictionary {\n        return ${monkey(demoFixtures[name], 8)};\n    }`),
   '}',
   '',
 ].join('\n'));

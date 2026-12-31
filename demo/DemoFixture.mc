@@ -7,7 +7,7 @@ module DemoSummary {
 
     function get() as Dictionary {
         return ({
-            "h" => "Out for delivery: Nike Dunk Low Panda, men's 10.5",
+            "h" => "Out for delivery: White leather sneakers, men's 10.5",
             "ra" => 900,
             "o" => 4,
             "f" => 2,
@@ -26,8 +26,8 @@ module DemoFixture {
             "refreshAfterSeconds" => 900,
             "headline" => ({
                 "kind" => "order_out_for_delivery",
-                "text" => "Out for delivery: Nike Dunk Low Panda, men's 10.5",
-                "title" => "Nike Dunk Low Panda, men's 10.5",
+                "text" => "Out for delivery: White leather sneakers, men's 10.5",
+                "title" => "White leather sneakers, men's 10.5",
                 "count" => 1,
                 "ref" => "5b0c7a52-3d1e-4c58-9a44-0f6f2f7f1a10"
             } as Dictionary),
@@ -37,7 +37,7 @@ module DemoFixture {
                     ({
                         "id" => "5b0c7a52-3d1e-4c58-9a44-0f6f2f7f1a10",
                         "reference" => "112-4567890-1234567",
-                        "title" => "Nike Dunk Low Panda, men's 10.5",
+                        "title" => "White leather sneakers, men's 10.5",
                         "stage" => "out_for_delivery",
                         "carrier" => "UPS",
                         "eta" => "2026-12-30",
@@ -48,7 +48,7 @@ module DemoFixture {
                     ({
                         "id" => "0e4d9b13-77aa-4f0e-b0f1-6f0a1c2d3e4f",
                         "reference" => "112-9988776-5544332",
-                        "title" => "Le Creuset Dutch oven 5.5 qt, flame",
+                        "title" => "Cast iron Dutch oven 5.5 qt, orange",
                         "stage" => "in_transit",
                         "carrier" => "USPS",
                         "eta" => "2027-01-02",
@@ -59,7 +59,7 @@ module DemoFixture {
                     ({
                         "id" => "9a1f6c20-1b2c-4d3e-8f90-a1b2c3d4e5f6",
                         "reference" => "112-1029384-7565748",
-                        "title" => "Vintage Pyrex mixing bowl set",
+                        "title" => "Vintage glass mixing bowl set",
                         "stage" => "delivered",
                         "carrier" => "FedEx",
                         "eta" => "2026-12-29",
@@ -76,7 +76,7 @@ module DemoFixture {
                     ({
                         "id" => "c2f0a8d4-6b5e-4a39-9c1d-7e8f9a0b1c2d",
                         "kind" => "to_pay",
-                        "title" => "Patagonia Better Sweater, medium",
+                        "title" => "Fleece zip sweater, medium",
                         "itemCount" => 1,
                         "amountCents" => 5200,
                         "listedCents" => 6800,
@@ -86,7 +86,7 @@ module DemoFixture {
                     ({
                         "id" => "7d6c5b4a-3f2e-4d1c-8b0a-9f8e7d6c5b4a",
                         "kind" => "awaiting_you",
-                        "title" => "Levi's 501 jeans, 32x32",
+                        "title" => "Straight leg jeans, 32x32",
                         "itemCount" => 2,
                         "amountCents" => 6400,
                         "listedCents" => 8000,
@@ -100,7 +100,7 @@ module DemoFixture {
                 "items" => ([
                     ({
                         "slug" => "herman-miller-aeron-size-b-8842",
-                        "title" => "Herman Miller Aeron, size B",
+                        "title" => "Mesh office chair, size B",
                         "source" => "watchlist",
                         "listName" => null,
                         "wasCents" => 54000,
@@ -110,7 +110,7 @@ module DemoFixture {
                     } as Dictionary),
                     ({
                         "slug" => "kitchenaid-artisan-mixer-5qt-1203",
-                        "title" => "KitchenAid Artisan mixer, 5 qt",
+                        "title" => "Stand mixer, 5 qt",
                         "source" => "wishlist",
                         "listName" => "New kitchen",
                         "wasCents" => 27900,
@@ -130,8 +130,8 @@ module DemoFixture {
             "refreshAfterSeconds" => 900,
             "headline" => ({
                 "kind" => "order_on_the_way",
-                "text" => "On its way: Le Creuset Dutch oven 5.5 qt, flame",
-                "title" => "Le Creuset Dutch oven 5.5 qt, flame",
+                "text" => "On its way: Cast iron Dutch oven 5.5 qt, orange",
+                "title" => "Cast iron Dutch oven 5.5 qt, orange",
                 "count" => 1,
                 "ref" => "0e4d9b13-77aa-4f0e-b0f1-6f0a1c2d3e4f"
             } as Dictionary),

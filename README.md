@@ -176,6 +176,7 @@ monkey.test.jungle         the build plus tests/         (generated)
 monkey.demo.jungle         demo data, for screenshots    (generated)
 devices.json               the supported watches and their launcher icon sizes
 fixtures/*.json            the example answers of the api's contract, verbatim
+fixtures/demo-titles.json  plain item titles the demo build (screenshots) shows instead of brand names
 source/
   ShopApp.mc               entry point: app, glance and background refresh
   Api.mc                   the GET client and the meaning of every response code

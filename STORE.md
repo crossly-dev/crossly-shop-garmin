@@ -165,9 +165,10 @@ secondhand, resale, wishlist.
   only ever show Not connected to them. The token holds the four read permissions only, is created by the owner at
   submission time and deleted after approval. It is never written in a repository.
 - **Payment.** Mark the app as free with no in-app payment. Nothing can be bought through the watch.
-- **Trademarks.** The demo data names products (a sneaker, a chair, a mixer) the way a listing title would. If a
-  reviewer objects to brand names in screenshots, change the titles in `fixtures/busy.json` only together with the
-  contract's example, or take screenshots with a demo account instead.
+- **Trademarks.** The contract's example names products by brand, the way a listing title would. The demo build
+  (the one the screenshots are taken from) shows the same example with plain item titles instead: the map is
+  `fixtures/demo-titles.json`, applied by `scripts/generate.mjs` to the demo data only. Store images must come
+  from a CI run at or after that change.
 
 ## Before the first submission
 
