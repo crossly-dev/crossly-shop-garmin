@@ -150,12 +150,13 @@ for device in $DEVICES; do
 done
 
 # Store pictures: the device picture cut out of each demo capture (the window's 1 px sides, its menu bar and its
-# 23 px status bar removed), saved with a 256 colour palette to stay under the store's size limit. Nothing is drawn.
+# 23 px status bar removed, the black strip a narrow watch leaves in the window trimmed), saved with a 256 colour
+# palette to stay under the store's size limit. Nothing is drawn.
 STATUS_BAR=${STATUS_BAR:-23}
 mkdir -p "$OUT/store"
 for file in "$OUT"/*-demo-*.png; do
   convert "$file" -shave 1x0 -gravity North -chop "0x$MENU_BAR" -gravity South -chop "0x$STATUS_BAR" +repage \
-    -colors 256 "PNG8:$OUT/store/$(basename "$file")" || echo "::warning::could not cut the store picture out of $file"
+    -bordercolor black -border 1 -trim +repage -colors 256 "PNG8:$OUT/store/$(basename "$file")" || echo "::warning::could not cut the store picture out of $file"
 done
 
 chmod -R a+rwX bin
